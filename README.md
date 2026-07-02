@@ -1,10 +1,19 @@
 # meditech-cardiomera-decoder
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
+[![CI](https://github.com/nexatech-ltd/meditech-cardiomera-decoder/actions/workflows/ci.yml/badge.svg)](https://github.com/nexatech-ltd/meditech-cardiomera-decoder/actions/workflows/ci.yml)
+
 An open-source decoder and **reverse-engineered format specification** for
 Holter ECG recordings produced by the **Meditech CardioMera (FC1)** ambulatory
 recorder (Meditech Kft, Budapest). It reads the raw SD-card files `ECG.DAT` and
 `FC1_PRG.DAT`, reconstructs the multi-channel ECG, and exports **EDF+** that
 opens in any standard ECG viewer (EDFbrowser, WFDB tools, etc.).
+
+![Reconstructed 3-lead ECG (synthetic sample)](docs/sample_ecg.png)
+
+*Reconstructed 3-lead ECG. This sample is generated from **synthetic** data
+(`tests/synthetic.py`) — no patient data is included anywhere in this repo.*
 
 The vendor's own software (**CardioVisions**) is Windows-only and there is **no
 public documentation of the on-card file format**. This project documents that
@@ -62,6 +71,24 @@ python3 meditech_decode.py
 
 # Rough rhythm-based ectopic-burden estimate (writes arrhythmia_events.npz)
 python3 meditech_arrhythmia.py
+```
+
+Both tools take CLI flags so they work on any CardioMera recording, not just
+the default 3-channel / 300 Hz layout:
+
+```bash
+python3 meditech_decode.py path/to/ECG.DAT path/to/FC1_PRG.DAT \
+    -o out.edf --channels 3 --rate 300 --gain 4.0 --baseline butter
+python3 meditech_decode.py --report-only            # metadata + integrity only
+
+python3 meditech_arrhythmia.py path/to/ECG.DAT --rate 300 --detect-channel 2
+python3 meditech_decode.py -h                        # full option list
+```
+
+Run the test suite (uses synthetic data — no real recording needed):
+
+```bash
+python3 tests/test_smoke.py        # or: pytest -q
 ```
 
 Programmatic use:

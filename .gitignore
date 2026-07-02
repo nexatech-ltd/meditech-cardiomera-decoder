@@ -13,6 +13,8 @@ FC1_PRG.DAT
 *.csv
 *.png
 *.pdf
+# ...except the synthetic (PHI-free) documentation image
+!docs/sample_ecg.png
 
 # ── Python ───────────────────────────────────────────────────────────────────
 __pycache__/

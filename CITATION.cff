@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "meditech-cardiomera-decoder: an open decoder and format specification for Meditech CardioMera (FC1) Holter ECG recordings"
+abstract: >-
+  An open-source Python decoder and reverse-engineered file-format specification
+  for Holter ECG recordings produced by the Meditech CardioMera (FC1) ambulatory
+  recorder. It parses the proprietary on-card files (ECG.DAT and FC1_PRG.DAT),
+  losslessly reconstructs the multi-channel ECG from the device's int8
+  delta-encoded 1024-byte blocks, and exports EDF+ in microvolts for use in any
+  standard ECG viewer. Includes a rough, rhythm-based ectopic-burden estimate.
+type: software
+authors:
+  - given-names: Klaus
+    alias: kkeker
+    affiliation: "NexaTech Ltd"
+repository-code: "https://github.com/nexatech-ltd/meditech-cardiomera-decoder"
+url: "https://github.com/nexatech-ltd/meditech-cardiomera-decoder"
+license: MIT
+version: "1.0.0"
+date-released: "2026-07-02"
+keywords:
+  - Holter
+  - ECG
+  - electrocardiogram
+  - Meditech
+  - CardioMera
+  - CardioVisions
+  - EDF
+  - file format
+  - reverse engineering
+  - medical devices
