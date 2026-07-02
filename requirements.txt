@@ -1,0 +1,4 @@
+numpy>=1.21
+scipy>=1.7
+pyEDFlib>=0.1.30
+matplotlib>=3.4

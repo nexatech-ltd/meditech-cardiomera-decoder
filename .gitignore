@@ -1,0 +1,28 @@
+# ── Raw device data (PHI — never commit) ─────────────────────────────────────
+# The recorder files contain the patient's ECG and, in FC1_PRG.DAT, plaintext
+# patient name / ID. Keep them out of the repository.
+ECG.DAT
+FC1_PRG.DAT
+*.DAT
+*.dat
+
+# ── Converted / derived outputs ──────────────────────────────────────────────
+*.edf
+*.EDF
+*.npz
+*.csv
+*.png
+*.pdf
+
+# ── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.ipynb_checkpoints/
+
+# ── OS ───────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
